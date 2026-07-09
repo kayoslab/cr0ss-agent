@@ -14,8 +14,9 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
-    // Single-user agent: your account already exists, so block all new
-    // registrations. Existing accounts can still sign in.
-    disableSignUp: true,
+    // Single-user agent: registrations are blocked by default. To bootstrap
+    // your account on a fresh (e.g. production) database, set ALLOW_SIGNUP=true
+    // temporarily, sign up, then remove it and redeploy to re-lock.
+    disableSignUp: process.env.ALLOW_SIGNUP !== "true",
   },
 });
