@@ -3,7 +3,7 @@
   "services": {
     "web": {
       "root": ".",
-      "framework": "nuxtjs"
+      "framework": "nextjs"
     },
     "eve": {
       "root": ".",
@@ -12,7 +12,8 @@
     }
   },
   "rewrites": [
-    { "source": "/_eve_internal/eve/(.*)", "destination": { "service": "eve" } },
+    { "source": "/eve/(.*)", "destination": { "service": "eve" } },
+    { "source": "/.well-known/workflow/(.*)", "destination": { "service": "eve" } },
     { "source": "/(.*)", "destination": { "service": "web" } }
   ]
 }

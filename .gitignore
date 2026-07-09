@@ -12,5 +12,4 @@ dist
 .data
 .DS_Store
 *.tsbuildinfo
-.nuxt
 .pnpm-store
