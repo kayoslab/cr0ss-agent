@@ -1,19 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "web": {
-      "root": ".",
-      "framework": "nextjs"
-    },
-    "eve": {
-      "root": ".",
-      "framework": "eve",
-      "buildCommand": "eve build"
-    }
-  },
-  "rewrites": [
-    { "source": "/eve/(.*)", "destination": { "service": "eve" } },
-    { "source": "/.well-known/workflow/(.*)", "destination": { "service": "web" } },
-    { "source": "/(.*)", "destination": { "service": "web" } }
-  ]
+  "framework": "nextjs",
+  "buildCommand": "next build"
 }
